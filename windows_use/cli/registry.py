@@ -57,7 +57,7 @@ MODELS: dict[str, list[tuple[str, str]]] = {
         ("GPT-3.5 Turbo", "gpt-3.5-turbo"),
     ],
     "atlas_cloud": [
-        ("OpenAI GPT-4.1 mini", "openai/gpt-4.1-mini"),
+        ("OpenAI GPT-5.5", "openai/gpt-5.5"),
     ],
     "cheaper_inference": [
         ("GPT-5.4 mini (recommended)", "gpt-5.4-mini"),

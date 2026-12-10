@@ -18,7 +18,7 @@ def test_atlas_cloud_defaults(mock_openai, mock_async_openai, monkeypatch):
     llm = ChatAtlasCloud()
 
     assert llm.provider == "atlas_cloud"
-    assert llm.model_name == "openai/gpt-4.1-mini"
+    assert llm.model_name == "openai/gpt-5.5"
     assert llm.base_url == ATLAS_CLOUD_BASE_URL
     mock_openai.assert_called_once_with(
         api_key="atlas-key",
@@ -36,6 +36,6 @@ def test_atlas_cloud_defaults(mock_openai, mock_async_openai, monkeypatch):
 
 def test_atlas_cloud_is_available_in_cli_registry():
     assert ("Atlas Cloud", "atlas_cloud") in get_providers()
-    assert get_models("atlas_cloud") == [("OpenAI GPT-4.1 mini", "openai/gpt-4.1-mini")]
+    assert get_models("atlas_cloud") == [("OpenAI GPT-5.5", "openai/gpt-5.5")]
     assert get_provider_display("atlas_cloud") == "Atlas Cloud"
     assert provider_requires_api_key("atlas_cloud") is True

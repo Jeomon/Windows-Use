@@ -176,7 +176,7 @@ Atlas Cloud uses its OpenAI-compatible API and reads `ATLAS_CLOUD_API_KEY` by de
 ```python
 from windows_use.providers.atlas_cloud import ChatAtlasCloud
 
-llm = ChatAtlasCloud(model="openai/gpt-4.1-mini")
+llm = ChatAtlasCloud(model="openai/gpt-5.5")
 ```
 
 Cheaper Inference uses its OpenAI-compatible API and reads `CHEAPER_INFERENCE_API_KEY` by default:

@@ -12,7 +12,7 @@ class ChatAtlasCloud(ChatOpenAI):
 
     def __init__(
         self,
-        model: str = "openai/gpt-4.1-mini",
+        model: str = "openai/gpt-5.5",
         api_key: str | None = None,
         base_url: str | None = None,
         timeout: float = 600.0,
