@@ -77,3 +77,28 @@ class TestDesktopService:
         assert isinstance(state, DesktopState)
         assert state.active_window.handle == 123
         assert len(state.windows) == 0
+
+    @patch("windows_use.agent.desktop.service.uia.WheelRight")
+    @patch("windows_use.agent.desktop.service.uia.ControlFromCursor")
+    def test_horizontal_scroll_uses_scroll_pattern(self, mock_from_cursor, mock_wheel, desktop):
+        pattern = MagicMock(HorizontallyScrollable=True)
+        control = MagicMock()
+        control.GetPattern.return_value = pattern
+        mock_from_cursor.return_value = control
+
+        assert desktop.scroll(None, "horizontal", "right", 2) is None
+
+        assert pattern.Scroll.call_count == 6
+        mock_wheel.assert_not_called()
+
+    @patch("windows_use.agent.desktop.service.uia.WheelLeft")
+    @patch("windows_use.agent.desktop.service.uia.ControlFromCursor")
+    def test_horizontal_scroll_falls_back_to_wheel(self, mock_from_cursor, mock_wheel, desktop):
+        control = MagicMock()
+        control.GetPattern.return_value = None
+        control.GetParentControl.return_value = None
+        mock_from_cursor.return_value = control
+
+        assert desktop.scroll(None, "horizontal", "left", 2) is None
+
+        mock_wheel.assert_called_once_with(2)

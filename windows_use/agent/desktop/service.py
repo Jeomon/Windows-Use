@@ -457,13 +457,14 @@ class Desktop:
                     case _:
                         return 'Invalid direction. Use "up" or "down".'
             case "horizontal":
-                match direction:
-                    case "left":
-                        uia.WheelLeft(wheel_times)
-                    case "right":
-                        uia.WheelRight(wheel_times)
-                    case _:
-                        return 'Invalid direction. Use "left" or "right".'
+                if direction not in ("left", "right"):
+                    return 'Invalid direction. Use "left" or "right".'
+                if not self.scroll_horizontally_with_uia(direction, wheel_times):
+                    match direction:
+                        case "left":
+                            uia.WheelLeft(wheel_times)
+                        case "right":
+                            uia.WheelRight(wheel_times)
             case _:
                 return 'Invalid type. Use "horizontal" or "vertical".'
         return None
@@ -472,6 +473,31 @@ class Desktop:
         x, y = loc
         cx, cy = uia.GetCursorPos()
         uia.DragTo(cx, cy, x, y)
+
+    def scroll_horizontally_with_uia(
+        self, direction: Literal["left", "right"], wheel_times: int
+    ) -> bool:
+        """Scroll the control under the cursor through UI Automation.
+
+        Shift+wheel does nothing in Windows 11 Notepad, and the native horizontal
+        wheel does nothing in File Explorer; the Scroll pattern moves both.
+        Returns False when no control under the cursor scrolls horizontally.
+        """
+        control = uia.ControlFromCursor()
+        while control is not None:
+            pattern = control.GetPattern(uia.PatternId.ScrollPattern)
+            if pattern and pattern.HorizontallyScrollable:
+                amount = (
+                    uia.ScrollAmount.SmallIncrement
+                    if direction == "right"
+                    else uia.ScrollAmount.SmallDecrement
+                )
+                # One wheel notch scrolls 3 characters by default on Windows.
+                for _ in range(wheel_times * 3):
+                    pattern.Scroll(amount, uia.ScrollAmount.NoAmount, waitTime=0)
+                return True
+            control = control.GetParentControl()
+        return False
 
     def move(self, loc: tuple[int, int]):
         x, y = loc
