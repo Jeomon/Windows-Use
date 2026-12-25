@@ -181,12 +181,12 @@ llm = ChatCheaperInference(model="gpt-5.4-mini")
 ```
 
 MartLLM uses its OpenAI-compatible API and reads `MARTLLM_API_KEY` by default. Model ids are
-`vendor/model`; vision models such as GPT-5.4, Claude Sonnet 5 and Qwen3 VL take the screenshots:
+`vendor/model`; vision models such as DeepSeek V4.1 Flash, Kimi K2.6 and Qwen3 VL take the screenshots:
 
 ```python
 from windows_use.providers.martllm import ChatMartLLM
 
-llm = ChatMartLLM(model="openai/gpt-5.4-mini")
+llm = ChatMartLLM(model="deepseek/deepseek-v4.1-flash")
 ```
 
 ## 🧰 Agent Configuration

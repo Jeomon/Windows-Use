@@ -19,7 +19,7 @@ def test_martllm_defaults(mock_openai, mock_async_openai, monkeypatch):
     llm = ChatMartLLM()
 
     assert llm.provider == "martllm"
-    assert llm.model_name == "openai/gpt-5.4-mini"
+    assert llm.model_name == "deepseek/deepseek-v4.1-flash"
     assert llm.base_url == MARTLLM_BASE_URL
     mock_openai.assert_called_once_with(
         api_key="ullm-key",
@@ -37,6 +37,6 @@ def test_martllm_defaults(mock_openai, mock_async_openai, monkeypatch):
 
 def test_martllm_is_available_in_cli_registry():
     assert ("MartLLM", "martllm") in get_providers()
-    assert ("GPT-5.4 mini (recommended)", "openai/gpt-5.4-mini") in get_models("martllm")
+    assert ("DeepSeek V4.1 Flash (recommended)", "deepseek/deepseek-v4.1-flash") in get_models("martllm")
     assert get_provider_display("martllm") == "MartLLM"
     assert provider_requires_api_key("martllm") is True

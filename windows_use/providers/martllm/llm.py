@@ -12,7 +12,7 @@ class ChatMartLLM(ChatOpenAI):
 
     def __init__(
         self,
-        model: str = "openai/gpt-5.4-mini",
+        model: str = "deepseek/deepseek-v4.1-flash",
         api_key: str | None = None,
         base_url: str | None = None,
         timeout: float = 600.0,

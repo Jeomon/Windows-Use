@@ -68,10 +68,9 @@ MODELS: dict[str, list[tuple[str, str]]] = {
         ("GLM-5.3", "glm-5.3"),
     ],
     "martllm": [
-        ("GPT-5.4 mini (recommended)", "openai/gpt-5.4-mini"),
-        ("GPT-5.4", "openai/gpt-5.4"),
-        ("Claude Sonnet 5", "anthropic/claude-sonnet-5"),
-        ("Gemini 3.5 Flash", "google/gemini-3.5-flash"),
+        ("DeepSeek V4.1 Flash (recommended)", "deepseek/deepseek-v4.1-flash"),
+        ("Kimi K2.6", "moonshotai/kimi-k2.6"),
+        ("Gemini 3.8 Flash", "google/gemini-3.8-flash"),
         ("Qwen3 VL 235B", "qwen/qwen3-vl-235b-a22b-instruct"),
     ],
     "perplexity": [
