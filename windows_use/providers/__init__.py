@@ -31,6 +31,7 @@ from windows_use.providers.open_router import ChatOpenRouter
 
 # STT providers
 from windows_use.providers.openai import ChatOpenAI, STTOpenAI
+from windows_use.providers.trustedrouter import ChatTrustedRouter
 from windows_use.providers.views import Metadata, TokenUsage
 from windows_use.providers.vllm import ChatVLLM
 
@@ -77,6 +78,7 @@ __all__ = [
     "ChatAnthropic",
     "ChatAtlasCloud",
     "ChatCheaperInference",
+    "ChatTrustedRouter",
     "ChatGoogle",
     "ChatOpenAI",
     "ChatOllama",

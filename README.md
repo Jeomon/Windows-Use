@@ -159,6 +159,7 @@ windows-use logging info         # Restore default INFO level
 | OpenAI       | `from windows_use.providers.openai import ChatOpenAI`       |
 | Atlas Cloud  | `from windows_use.providers.atlas_cloud import ChatAtlasCloud` |
 | Cheaper Inference | `from windows_use.providers.cheaper_inference import ChatCheaperInference` |
+| TrustedRouter | `from windows_use.providers.trustedrouter import ChatTrustedRouter` |
 | Google       | `from windows_use.providers.google import ChatGoogle`       |
 | Groq         | `from windows_use.providers.groq import ChatGroq`           |
 | Ollama       | `from windows_use.providers.ollama import ChatOllama`       |
@@ -185,6 +186,14 @@ Cheaper Inference uses its OpenAI-compatible API and reads `CHEAPER_INFERENCE_AP
 from windows_use.providers.cheaper_inference import ChatCheaperInference
 
 llm = ChatCheaperInference(model="gpt-5.4-mini")
+```
+
+TrustedRouter uses its OpenAI-compatible API and reads `TRUSTEDROUTER_API_KEY` by default. `model` takes any chat model ID from its [public list](https://api.trustedrouter.com/v1/models), such as `anthropic/claude-sonnet-5.6` or `google/gemini-4-neon`:
+
+```python
+from windows_use.providers.trustedrouter import ChatTrustedRouter
+
+llm = ChatTrustedRouter(model="deepseek/deepseek-v4-flash")
 ```
 
 ## 🧰 Agent Configuration
