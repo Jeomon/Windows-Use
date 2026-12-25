@@ -5,6 +5,7 @@ import os
 from windows_use.providers.openai.llm import ChatOpenAI
 
 TRUSTEDROUTER_BASE_URL = "https://api.trustedrouter.com/v1"
+TRUSTEDROUTER_HEADERS = {"X-Title": "Windows-Use"}
 
 
 class ChatTrustedRouter(ChatOpenAI):
@@ -31,6 +32,8 @@ class ChatTrustedRouter(ChatOpenAI):
             temperature=temperature,
             **kwargs,
         )
+        self.client = self.client.with_options(default_headers=TRUSTEDROUTER_HEADERS)
+        self.aclient = self.aclient.with_options(default_headers=TRUSTEDROUTER_HEADERS)
 
     @property
     def provider(self) -> str:

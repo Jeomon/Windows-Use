@@ -35,6 +35,13 @@ def test_trustedrouter_defaults(mock_openai, mock_async_openai, monkeypatch):
     )
 
 
+def test_trustedrouter_sends_app_title():
+    llm = ChatTrustedRouter(api_key="tr-key")
+
+    assert llm.client.default_headers["X-Title"] == "Windows-Use"
+    assert llm.aclient.default_headers["X-Title"] == "Windows-Use"
+
+
 def test_trustedrouter_is_available_in_cli_registry():
     assert ("TrustedRouter", "trustedrouter") in get_providers()
     assert ("DeepSeek V4 Flash (recommended)", "deepseek/deepseek-v4-flash") in get_models(
